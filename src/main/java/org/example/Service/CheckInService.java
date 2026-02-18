@@ -13,17 +13,18 @@ public class CheckInService {
     BookingRepositry bookingRepositry;
     PaymentService paymentService;
 
-    public CheckInService(BookingRepositry bookingRepositry,PaymentService paymentService){
+    public CheckInService(BookingRepositry bookingRepositry, PaymentService paymentService) {
         this.bookingRepositry = bookingRepositry;
+        this.paymentService = paymentService;
     }
 
-    void createBooking(Guest guest, Room room, LocalDateTime checkInTime){
+    public void createBooking(Guest guest, Room room, LocalDateTime checkInTime){
         Booking booking = new Booking(BookingStatus.BOOKED,guest.getId(),room.getRoomId(),checkInTime);
         bookingRepositry.saveBooking(booking);
         room.setRoomStatus(RoomStatus.BOOKED);
     }
 
-    void cancleBooking(Booking booking){
+    public void cancleBooking(Booking booking){
         booking.setBookingStatus(BookingStatus.CANCELLED);
         paymentService.refundAmount(booking);
     }

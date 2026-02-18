@@ -20,7 +20,7 @@ public class CheckOutService {
         this.billRepositry = billRepositry;
         this.roomRepositry = roomRepositry;
     }
-    Bill generateBill(String roomId,int dynamicPrice, LocalDateTime checkInTime,LocalDateTime checkOutTime){
+    public Bill generateBill(String roomId,int dynamicPrice, LocalDateTime checkInTime,LocalDateTime checkOutTime){
         double amount = pricingStratergy.calculatePrice(dynamicPrice,checkInTime,checkOutTime);
         double tax = 0.18*amount;
         double totalAmount = amount + tax;

@@ -15,12 +15,12 @@ public class PaymentService {
         this.billRepositry = billRepositry;
     }
 
-    void payBill(String billId){
+    public void payBill(String billId){
         double amount = billRepositry.getBillAmount(billId);
         paymentStratergy.pay(amount);
     }
 
-    void refundAmount(Booking booking){
+    public void refundAmount(Booking booking){
         double amount = (billRepositry.getBillByRoom(booking.getRoomId())).getTotalAmount();
         paymentStratergy.refund(amount);
     }

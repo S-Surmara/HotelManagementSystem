@@ -10,7 +10,7 @@ public class BookingRepositry {
     Map<String,Booking> roomBookingMap;
     public BookingRepositry(){
         this.bookingMap = new HashMap<>();
-        this.roomBookingMap = new HashMap<>(); 
+        this.roomBookingMap = new HashMap<>();
     }
 
     public void saveBooking(Booking booking){
